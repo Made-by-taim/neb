@@ -128,6 +128,12 @@ html[lang="ar"] .avatar { font-size: 3.6rem; }
   background: linear-gradient(155deg, #0a0908, color-mix(in srgb, #0a0908 55%, var(--gold-deep))); border: 1px solid var(--line); }
 .cut:nth-child(3n) { background: linear-gradient(200deg, #0a0908, color-mix(in srgb, #0a0908 70%, var(--gold-deep))); }
 .note { color: var(--muted); font-size: .88rem; margin: 16px 0 0; }
+.note:empty { display: none; }
+.cut { position: relative; overflow: hidden; }
+.cut img, .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cut span { position: relative; z-index: 1; background: rgba(10,9,8,.7); padding: 4px 10px; }
+.avatar { position: relative; overflow: hidden; }
+.avatar span { position: relative; }
 
 .faq { max-width: 820px; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -422,9 +428,9 @@ var UI = {
   popular: { en: "Most popular", ar: "الأكثر طلباً" },
   how_h: { en: "How booking works", ar: "كيف يتم الحجز" }, how_sub: { en: "Three steps, about a minute.", ar: "ثلاث خطوات في دقيقة تقريباً." },
   team_h: { en: "Meet the barbers", ar: "تعرّف على الحلاقين" }, team_sub: { en: "Ask for your barber by name when you book.", ar: "اطلب حلاقك بالاسم عند الحجز." },
-  team_note: { en: "Add each barber's photo here before going live.", ar: "أضف صورة كل حلاق هنا قبل النشر." },
+  team_note: { en: "", ar: "" },
   work_h: { en: "Recent work", ar: "أحدث أعمالنا" }, work_sub: { en: "A look at what leaves the chair every day.", ar: "نظرة على ما يخرج من الكرسي كل يوم." },
-  work_note: { en: "Placeholder tiles. Replace with the shop's own photos before delivery.", ar: "مربعات تجريبية. استبدلها بصور المحل قبل التسليم." },
+  work_note: { en: "", ar: "" },
   faq_h: { en: "Questions", ar: "الأسئلة الشائعة" },
   book_h: { en: "Book a chair", ar: "احجز كرسيك" }, book_sub: { en: "Pick a time and send it on WhatsApp. We confirm by reply.", ar: "اختر الوقت وأرسله عبر واتساب. نؤكد لك بالرد." },
   l_name: { en: "Your name", ar: "اسمك" }, l_service: { en: "Service", ar: "الخدمة" }, l_date: { en: "Date", ar: "التاريخ" }, l_time: { en: "Time", ar: "الوقت" },
@@ -441,6 +447,7 @@ var UI = {
 };
 
 var lang = "en";
+SHOP.gallery.forEach(function (g, i) { if (!g.img) g.img = "photos/cut" + (i + 1) + ".jpg"; });
 try { var saved = localStorage.getItem("lang"); if (saved === "ar" || saved === "en") lang = saved; } catch (e) {}
 var DAYKEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 function L(o) { return o[lang]; }
@@ -470,9 +477,9 @@ function render() {
   }).join("");
   document.getElementById("steps").innerHTML = UI.steps.map(function (s) { return '<div class="step"><h3>' + esc(L(s[0])) + '</h3><p>' + esc(L(s[1])) + '</p></div>'; }).join("");
   document.getElementById("teamgrid").innerHTML = SHOP.team.map(function (b) {
-    return '<div class="barber"><div class="avatar" aria-hidden="true">' + esc(lang === "ar" ? L(b[1]).charAt(0) : b[0]) + '</div><h3>' + esc(L(b[1])) + '</h3><p>' + esc(L(b[2])) + '</p></div>';
+    return '<div class="barber"><div class="avatar"><span aria-hidden="true">' + esc(lang === "ar" ? L(b[1]).charAt(0) : b[0]) + '</span><img src="photos/' + esc(b[1].en.toLowerCase()) + '.jpg" alt="' + esc(L(b[1])) + '" onerror="this.remove()"></div><h3>' + esc(L(b[1])) + '</h3><p>' + esc(L(b[2])) + '</p></div>';
   }).join("");
-  document.getElementById("cuts").innerHTML = SHOP.gallery.map(function (g) { return '<div class="cut">' + esc(L(g)) + '</div>'; }).join("");
+  document.getElementById("cuts").innerHTML = SHOP.gallery.map(function (g) { return '<div class="cut">' + (g.img ? '<img src="' + esc(g.img) + '" alt="' + esc(L(g)) + '" loading="lazy" onerror="this.remove()">' : '') + '<span>' + esc(L(g)) + '</span></div>'; }).join("");
   var openIdx = -1;
   each("#faqlist details", function (d, i) { if (d.open) openIdx = i; });
   document.getElementById("faqlist").innerHTML = SHOP.faq.map(function (q, i) {
