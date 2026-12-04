@@ -1,0 +1,532 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebras Saloon Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+/* Layout: sticky header, full hero with facts card, stats strip, services grid, packages, booking steps, team, gallery, FAQ, then booking form + hours + location. English and Arabic (RTL). */
+:root {
+  --bg: #121110;
+  --surface: #1b1917;
+  --surface-2: #232019;
+  --fg: #f3eee4;
+  --muted: #a39b8c;
+  --line: #34302a;
+  --navy: #0a0908;
+  --gold: #d4af5a;
+  --gold-deep: #8a6620;
+  --on-navy: #f3eee4;
+  --btn-fg: #14110a;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f0e8; --surface: #ffffff; --surface-2: #ece6d8; --fg: #1a1712; --muted: #6a6354; --line: #ddd5c4;
+    --navy: #17130c; --gold: #8a6620; --gold-deep: #8a6620; --on-navy: #f3eee4; --btn-fg: #ffffff; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f4f0e8; --surface: #ffffff; --surface-2: #ece6d8; --fg: #1a1712; --muted: #6a6354; --line: #ddd5c4;
+  --navy: #17130c; --gold: #8a6620; --gold-deep: #8a6620; --on-navy: #f3eee4; --btn-fg: #ffffff; color-scheme: light;
+}
+html[lang="ar"] { --font-display: "Cairo", system-ui, sans-serif; --font-body: "Cairo", system-ui, sans-serif; }
+html[lang="ar"] * { text-transform: none !important; letter-spacing: 0 !important; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--navy); z-index: 30; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* header */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); color: var(--on-navy); border-bottom: 1px solid rgba(212,175,90,.35); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.logo i { width: 34px; height: 34px; border: 2px solid var(--gold); display: grid; place-items: center; font-style: normal; color: var(--gold); font-size: 1.1rem; letter-spacing: 0; }
+.links { display: flex; gap: 26px; font-size: .95rem; }
+.links a { text-decoration: none; opacity: .85; }
+.links a:hover { opacity: 1; color: var(--gold); }
+.tools { display: flex; align-items: center; gap: 10px; }
+.lang { background: transparent; color: inherit; border: 1.5px solid rgba(243,238,228,.45); padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; min-height: 40px; }
+.lang:hover { border-color: var(--gold); color: var(--gold); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--gold); color: var(--btn-fg); font: inherit; font-weight: 700; text-decoration: none; padding: 14px 28px; border: 0; cursor: pointer; letter-spacing: .04em; min-height: 48px; }
+.btn:hover { filter: brightness(1.08); }
+.btn.sm { padding: 8px 18px; min-height: 40px; }
+.btn.ghost { background: transparent; color: var(--on-navy); border: 1.5px solid rgba(243,238,228,.5); }
+.btn.ghost:hover { border-color: var(--gold); color: var(--gold); filter: none; }
+
+/* hero */
+.hero { background: var(--navy); color: var(--on-navy); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset-inline-end: -120px; top: -120px; width: 520px; height: 520px; border: 1px solid rgba(212,175,90,.25); border-radius: 50%; pointer-events: none; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 88px 96px; position: relative; z-index: 1; }
+.kicker { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; font-weight: 600; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 9vw, 6.4rem); line-height: .96; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--gold); }
+.lead { font-size: 1.15rem; max-width: 48ch; opacity: .92; margin: 0 0 32px; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.facts { background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,90,.35); padding: 8px 28px; }
+.facts h2 { font-size: 1.1rem; letter-spacing: .14em; color: var(--gold); margin: 20px 0 6px; }
+.facts ul { list-style: none; margin: 0; padding: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(243,238,228,.18); }
+.facts li:last-child { border-bottom: 0; }
+.facts li span:first-child { opacity: .75; }
+.facts li span:last-child { font-weight: 700; text-align: end; }
+
+/* stats */
+.stats { background: var(--gold); color: var(--btn-fg); }
+.stats-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 22px 16px; text-align: center; border-inline-end: 1px solid rgba(20,17,10,.25); }
+.stat:last-child { border-inline-end: 0; }
+.stat b { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+
+/* sections */
+section { padding-block: 88px; }
+.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.head { max-width: 62ch; margin-bottom: 44px; }
+h2 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2rem, 5.5vw, 3.1rem); line-height: 1.05; margin: 0 0 12px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+.rule { width: 56px; height: 4px; background: var(--gold); margin-bottom: 18px; }
+
+.menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 72px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 20px 0; border-bottom: 1px dashed var(--line); }
+.item h3 { margin: 0; font-size: 1.12rem; }
+.item .price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+.item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .96rem; }
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.plan { background: var(--bg); border: 1px solid var(--line); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plan.pop { border: 2px solid var(--gold); background: var(--surface-2); }
+.plan .tag { align-self: flex-start; background: var(--gold); color: var(--btn-fg); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; }
+.plan h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .05em; }
+.plan .amt { font-family: var(--font-display); font-size: 3rem; line-height: 1; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.plan .amt small { font-size: 1rem; color: var(--muted); font-family: var(--font-body); font-weight: 500; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; flex: 1; }
+.plan li { padding-inline-start: 24px; position: relative; }
+.plan li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: 12px; height: 2px; background: var(--gold); }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
+.step { border-top: 3px solid var(--gold); padding-top: 18px; counter-increment: s; }
+.step::before { content: counter(s); font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--gold); display: block; }
+.step h3 { margin: 8px 0 6px; font-size: 1.2rem; }
+.step p { margin: 0; color: var(--muted); }
+
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 20px; }
+.barber { min-width: 0; }
+.avatar { aspect-ratio: 4 / 5; max-width: 100%; display: grid; place-items: center; background: linear-gradient(160deg, var(--navy), #2b2417); color: var(--gold); font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; border: 1px solid var(--line); }
+html[lang="ar"] .avatar { font-size: 3.6rem; }
+.barber h3 { margin: 14px 0 0; font-size: 1.15rem; }
+.barber p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.cuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.cut { aspect-ratio: 1 / 1; max-width: 100%; display: flex; align-items: flex-end; padding: 14px; font-size: .8rem; font-weight: 600; color: #f3eee4; letter-spacing: .08em; text-transform: uppercase;
+  background: linear-gradient(155deg, #0a0908, color-mix(in srgb, #0a0908 55%, var(--gold-deep))); border: 1px solid var(--line); }
+.cut:nth-child(3n) { background: linear-gradient(200deg, #0a0908, color-mix(in srgb, #0a0908 70%, var(--gold-deep))); }
+.note { color: var(--muted); font-size: .88rem; margin: 16px 0 0; }
+
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); font-size: 1.5rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0 0 20px; color: var(--muted); max-width: 64ch; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.panel { background: var(--navy); color: var(--on-navy); padding: 36px; border: 1px solid rgba(212,175,90,.35); }
+.panel h2 { margin-bottom: 8px; }
+.panel .sub { color: rgba(243,238,228,.75); margin-bottom: 22px; }
+form { display: grid; gap: 14px; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; }
+input, select { font: inherit; color: #f3eee4; background: rgba(255,255,255,.07); border: 1px solid rgba(243,238,228,.3); padding: 12px 14px; min-height: 48px; width: 100%; min-width: 0; color-scheme: dark; }
+select option { color: #14110a; background: #fff; }
+input:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.reach { margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(243,238,228,.2); display: grid; gap: 6px; }
+.num { font-family: var(--font-display); font-size: 2rem; letter-spacing: .05em; direction: ltr; text-align: start; }
+html[lang="ar"] .num { text-align: end; }
+.copy-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 28px; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: end; font-weight: 700; }
+.hours tr.today td { color: var(--gold); }
+.loc { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: grid; gap: 14px; }
+.loc b { font-size: 1.1rem; }
+.mapbox { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); overflow: hidden; }
+.mapbox svg, .mapbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.coords { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; color: var(--muted); direction: ltr; text-align: start; word-break: break-word; }
+html[lang="ar"] .coords { text-align: end; }
+.foot a { opacity: .9; }
+.preview-bar { background: var(--gold); color: var(--btn-fg); text-align: center; font-weight: 700; font-size: .9rem; padding: 9px 16px; }
+.preview-note { background: var(--navy); color: var(--on-navy); text-align: center; font-size: .92rem; padding: 18px 16px; border-top: 1px solid rgba(212,175,90,.35); }
+.wm { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 5; font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 22vw, 12rem); letter-spacing: .1em; color: var(--fg); opacity: .05; transform: rotate(-24deg); user-select: none; overflow: hidden; }
+
+footer { background: var(--navy); color: var(--on-navy); border-top: 1px solid rgba(212,175,90,.35); }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 36px; font-size: .94rem; }
+.foot span { opacity: .8; }
+
+@media (max-width: 920px) {
+  .links { display: none; }
+  .hero-in, .contact { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero-in { padding-block: 56px 64px; }
+  .menu { grid-template-columns: minmax(0, 1fr); }
+  .plans, .steps { grid-template-columns: minmax(0, 1fr); }
+  .team, .cuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(2) { border-inline-end: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(20,17,10,.25); }
+  section { padding-block: 60px; }
+}
+@media (max-width: 520px) {
+  .bar { gap: 8px; }
+  .logo { font-size: 1.05rem; gap: 8px; letter-spacing: .06em; min-width: 0; }
+  .logo span { overflow: hidden; text-overflow: ellipsis; }
+  .tools { gap: 6px; flex-shrink: 0; }
+  .lang { padding: 8px 10px; }
+  .btn.sm { white-space: nowrap; }
+  .logo i { width: 30px; height: 30px; }
+  .panel { padding: 24px 20px; }
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+  .btn.sm { padding: 8px 12px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) { .btn, .lang, .links a { transition: filter .15s, color .15s, border-color .15s; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="preview-bar" data-i="pv_bar"></div>
+<div class="wm" aria-hidden="true" data-i="pv_wm"></div>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i aria-hidden="true" id="mono">N</i><span data-s="name"></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#services" data-i="nav_services"></a>
+      <a href="#packages" data-i="nav_packages"></a>
+      <a href="#team" data-i="nav_team"></a>
+      <a href="#work" data-i="nav_work"></a>
+      <a href="#faq" data-i="nav_faq"></a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button>
+      <a class="btn sm" href="#book" data-i="book"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker" data-i="kicker"></p>
+        <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
+        <p class="lead" data-i="lead"></p>
+        <div class="cta-row">
+          <a class="btn" href="#book" data-i="cta1"></a>
+          <a class="btn ghost" href="#services" data-i="cta2"></a>
+        </div>
+      </div>
+      <div class="facts">
+        <h2 data-i="facts_title"></h2>
+        <ul>
+          <li><span data-i="f1"></span><span data-i="f1v"></span></li>
+          <li><span data-i="f2"></span><span data-i="f2v"></span></li>
+          <li><span data-i="f3"></span><span data-s="openline"></span></li>
+          <li><span data-i="f4"></span><span data-s="address"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats"><div class="wrap stats-in" id="stats"></div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="services_h"></h2><p class="sub" data-i="services_sub"></p></div>
+      <div class="menu" id="menu"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="packages">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="packages_h"></h2><p class="sub" data-i="packages_sub"></p></div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="how_h"></h2><p class="sub" data-i="how_sub"></p></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="alt" id="team">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="team_h"></h2><p class="sub" data-i="team_sub"></p></div>
+      <div class="team" id="teamgrid"></div>
+      <p class="note" data-i="team_note"></p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="work_h"></h2><p class="sub" data-i="work_sub"></p></div>
+      <div class="cuts" id="cuts"></div>
+      <p class="note" data-i="work_note"></p>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="head"><div class="rule"></div><h2 data-i="faq_h"></h2></div>
+      <div class="faq" id="faqlist"></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap contact">
+      <div class="panel">
+        <h2 data-i="book_h"></h2>
+        <p class="sub" data-i="book_sub"></p>
+        <form id="bookform" autocomplete="off">
+          <label for="f-name"><span data-i="l_name"></span><input id="f-name" type="text"></label>
+          <label for="f-service"><span data-i="l_service"></span><select id="f-service"></select></label>
+          <div class="row2">
+            <label for="f-date"><span data-i="l_date"></span><input id="f-date" type="date"></label>
+            <label for="f-time"><span data-i="l_time"></span><input id="f-time" type="time" value="18:00"></label>
+          </div>
+          <a class="btn" id="wa" href="#book" target="_blank" rel="noopener" data-i="send_wa"></a>
+        </form>
+        <div class="reach">
+          <small data-i="or_call"></small>
+          <div class="num" id="phone"></div>
+          <div class="copy-row"><button class="btn ghost sm" id="copy" type="button" data-i="copy"></button><span id="copied" role="status"></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:20px"><div class="rule"></div><h2 data-i="hours_h"></h2></div>
+        <table class="hours" id="hours"></table>
+        <div class="loc">
+          <div class="mapbox" id="mapbox">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Location">
+              <rect width="400" height="225" style="fill:var(--surface-2)"/>
+              <g style="stroke:var(--line)" stroke-width="2" fill="none">
+                <path d="M0 70 L400 92"/><path d="M0 160 L400 128"/><path d="M0 118 L400 200"/>
+                <path d="M118 0 L150 225"/><path d="M282 0 L250 225"/><path d="M200 0 L205 225" stroke-dasharray="6 6"/>
+              </g>
+              <circle cx="200" cy="108" r="46" style="fill:var(--gold)" opacity=".18"/>
+              <path d="M200 52c-22 0-38 16-38 37 0 28 38 63 38 63s38-35 38-63c0-21-16-37-38-37z" style="fill:var(--gold)"/>
+              <circle cx="200" cy="89" r="13" style="fill:var(--navy)"/>
+            </svg>
+          </div>
+          <b data-i="visit"></b>
+          <span data-s="address"></span>
+          <code class="coords" id="coords"></code>
+          <a class="btn sm" id="dir" href="#book" target="_blank" rel="noopener" data-i="directions"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><span data-s="name"></span> · <span data-s="address"></span></span>
+    <span><span data-i="insta"></span> <a id="insta" target="_blank" rel="noopener"></a></span>
+    <span data-i="pv_made"></span>
+  </div>
+</footer>
+<div class="preview-note" data-i="pv_note"></div>
+
+<script>
+/* EDIT THIS BLOCK for each client. Every English and Arabic text on the page reads from it. */
+var SHOP = {
+  name: { en: "Nebras Saloon", ar: "صالون نبراس" },
+  monogram: { en: "N", ar: "ن" },
+  phone: "+961 70 730 806",
+  whatsapp: "96170730806",
+  address: { en: "Jnah, Beirut, Lebanon", ar: "الجناح، بيروت، لبنان" },
+  instagram: "Nebras.barbershop",
+  lat: 33.8695751, lng: 35.4894015, plus: "VF9Q+RQJ",
+  liveMap: true, /* set true once the site is hosted on the client's own domain: the Google map then loads inside the page */
+  currency: { en: "$", ar: "$" },
+  openline: { en: "Mon to Sat, 10:00 to 20:00", ar: "الاثنين إلى السبت، 10 ص إلى 8 م" },
+  stats: [
+    ["2", { en: "Chairs", ar: "كراسي" }],
+    ["30", { en: "Minutes per cut", ar: "دقيقة للقصة" }],
+    ["6", { en: "Days a week", ar: "أيام في الأسبوع" }],
+    ["0", { en: "Wait with booking", ar: "انتظار مع الحجز" }]
+  ],
+  services: [
+    [{ en: "Haircut", ar: "قص شعر" }, 10, { en: "Scissor or clipper cut, wash and style.", ar: "قص بالمقص أو الماكينة مع غسل وتصفيف." }],
+    [{ en: "Skin fade", ar: "تدريج صفر" }, 12, { en: "Zero-to-guard blend with a clean line-up.", ar: "تدريج متقن مع تحديد الحواف." }],
+    [{ en: "Beard trim", ar: "تهذيب اللحية" }, 6, { en: "Shape, taper and hot towel finish.", ar: "تشكيل وتدريج مع لمسة المنشفة الساخنة." }],
+    [{ en: "Cut and beard", ar: "قص ولحية" }, 15, { en: "The full tidy-up in one sitting.", ar: "كل شيء في جلسة واحدة." }],
+    [{ en: "Hot towel shave", ar: "حلاقة بالمنشفة الساخنة" }, 10, { en: "Straight razor, warm towels and balm.", ar: "موس حلاقة ومناشف دافئة وبلسم." }],
+    [{ en: "Kids cut (under 12)", ar: "قص أطفال (أقل من 12)" }, 7, { en: "Patient barbers, relaxed chair time.", ar: "حلاقون صبورون وجلسة مريحة." }],
+    [{ en: "Hair colour", ar: "صبغة شعر" }, 25, { en: "Full colour or grey cover, with a cut.", ar: "صبغة كاملة أو تغطية الشيب مع قص." }],
+    [{ en: "Facial cleanup", ar: "تنظيف بشرة" }, 15, { en: "Deep clean, scrub and mask.", ar: "تنظيف عميق وتقشير وماسك." }]
+  ],
+  plans: [
+    { name: { en: "Single visit", ar: "زيارة واحدة" }, price: 10, per: { en: "per cut", ar: "للقصة" }, pop: false,
+      items: [{ en: "One haircut and styling", ar: "قصة شعر وتصفيف" }, { en: "Neck clean-up", ar: "تنظيف الرقبة" }, { en: "Walk-in or booked", ar: "بحجز أو بدون" }] },
+    { name: { en: "Monthly card", ar: "بطاقة شهرية" }, price: 35, per: { en: "4 cuts", ar: "4 قصات" }, pop: true,
+      items: [{ en: "Four haircuts, any style", ar: "أربع قصات بأي ستايل" }, { en: "Priority booking", ar: "أولوية في الحجز" }, { en: "10% off beard services", ar: "خصم 10% على اللحية" }] },
+    { name: { en: "Groom package", ar: "باقة العريس" }, price: 55, per: { en: "one visit", ar: "للزيارة" }, pop: false,
+      items: [{ en: "Cut, beard and hot towel shave", ar: "قص ولحية وحلاقة بالمنشفة الساخنة" }, { en: "Facial cleanup", ar: "تنظيف بشرة" }, { en: "Private chair, no waiting", ar: "كرسي خاص بدون انتظار" }] }
+  ],
+  team: [
+    ["M", { en: "Molham", ar: "ملهم" }, { en: "Barber", ar: "حلاق" }],
+    ["N", { en: "Nebras", ar: "نبراس" }, { en: "Barber", ar: "حلاق" }]
+  ],
+  gallery: [
+    { en: "Skin fade", ar: "تدريج صفر" }, { en: "Taper and beard", ar: "تدريج ولحية" },
+    { en: "Classic scissor cut", ar: "قصة كلاسيكية" }, { en: "Line-up", ar: "تحديد الحواف" },
+    { en: "Textured top", ar: "شعر بملمس" }, { en: "Hot towel shave", ar: "حلاقة بالمنشفة" },
+    { en: "Kids cut", ar: "قص أطفال" }, { en: "Groom day", ar: "يوم العريس" }
+  ],
+  faq: [
+    [{ en: "Do I need to book?", ar: "هل أحتاج إلى حجز؟" }, { en: "No. Walk-ins are welcome. Booking guarantees your time and your barber, especially on Thursday evenings.", ar: "لا. نستقبل بدون حجز. الحجز يضمن وقتك وحلاقك، خاصة مساء الخميس." }],
+    [{ en: "How long does a haircut take?", ar: "كم تستغرق القصة؟" }, { en: "About 30 minutes. A cut with beard takes around 45 minutes.", ar: "حوالي 30 دقيقة. القص مع اللحية حوالي 45 دقيقة." }],
+    [{ en: "Which payment methods do you accept?", ar: "ما طرق الدفع المتاحة؟" }, { en: "Cash. Ask us if you'd like to pay another way.", ar: "نقداً. اسألنا إن أردت الدفع بطريقة أخرى." }],
+    [{ en: "Can I bring my child?", ar: "هل يمكنني إحضار طفلي؟" }, { en: "Yes. We cut children under 12 at a reduced price.", ar: "نعم. نقص شعر الأطفال تحت 12 سنة بسعر مخفض." }],
+    [{ en: "What if I need to cancel?", ar: "ماذا لو أردت إلغاء الحجز؟" }, { en: "Send us a message at least two hours before your time and we will move or cancel it.", ar: "أرسل لنا رسالة قبل موعدك بساعتين على الأقل وسنعدّله أو نلغيه." }]
+  ],
+  hours: [["sat", "10:00 – 20:00"], ["sun", null], ["mon", "10:00 – 20:00"], ["tue", "10:00 – 20:00"], ["wed", "10:00 – 20:00"], ["thu", "10:00 – 20:00"], ["fri", "10:00 – 20:00"]]
+};
+
+var UI = {
+  pv_bar: { en: "Preview version · Made by Taim", ar: "نسخة معاينة · تصميم Taim" },
+  pv_made: { en: "Made by Taim", ar: "تصميم Taim" },
+  pv_wm: { en: "PREVIEW", ar: "معاينة" },
+  pv_note: { en: "This page is for preview only. It becomes official after we agree.", ar: "هذه الصفحة للمعاينة فقط وتصبح رسمية بعد الاتفاق." },
+  nav_services: { en: "Services", ar: "الخدمات" }, nav_packages: { en: "Packages", ar: "الباقات" }, nav_team: { en: "Team", ar: "الفريق" },
+  nav_work: { en: "Our work", ar: "أعمالنا" }, nav_faq: { en: "FAQ", ar: "أسئلة" }, book: { en: "Book now", ar: "احجز الآن" },
+  kicker: { en: "Barbers · Grooming · Fades", ar: "حلاقة · عناية · تدريج" },
+  h1a: { en: "Look sharp.", ar: "ابدُ أنيقاً." }, h1b: { en: "Leave sure.", ar: "واخرج واثقاً." },
+  lead: { en: "Two barbers who listen, and a fade you can describe in one sentence. Walk in or book your time in under a minute.", ar: "حلاقان يصغيان إليك وتدريج تصفه بجملة واحدة. تفضل بدون موعد أو احجز وقتك في أقل من دقيقة." },
+  cta1: { en: "Book your cut", ar: "احجز قصتك" }, cta2: { en: "See prices", ar: "شاهد الأسعار" },
+  facts_title: { en: "At a glance", ar: "نظرة سريعة" },
+  f1: { en: "Walk-ins", ar: "بدون حجز" }, f1v: { en: "Welcome", ar: "مرحّب بك" },
+  f2: { en: "Average cut", ar: "متوسط القصة" }, f2v: { en: "30 min", ar: "30 دقيقة" },
+  f3: { en: "Open", ar: "أوقات العمل" }, f4: { en: "Find us", ar: "العنوان" },
+  services_h: { en: "Services and prices", ar: "الخدمات والأسعار" },
+  services_sub: { en: "Every cut ends with a neck clean-up and the styling product of your choice.", ar: "كل قصة تنتهي بتنظيف الرقبة ومنتج تصفيف من اختيارك." },
+  packages_h: { en: "Packages", ar: "الباقات" }, packages_sub: { en: "Save when you come back. Pick the one that fits how often you visit.", ar: "وفّر مع كل زيارة. اختر الباقة المناسبة لعدد زياراتك." },
+  popular: { en: "Most popular", ar: "الأكثر طلباً" },
+  how_h: { en: "How booking works", ar: "كيف يتم الحجز" }, how_sub: { en: "Three steps, about a minute.", ar: "ثلاث خطوات في دقيقة تقريباً." },
+  team_h: { en: "Meet the barbers", ar: "تعرّف على الحلاقين" }, team_sub: { en: "Ask for your barber by name when you book.", ar: "اطلب حلاقك بالاسم عند الحجز." },
+  team_note: { en: "Add each barber's photo here before going live.", ar: "أضف صورة كل حلاق هنا قبل النشر." },
+  work_h: { en: "Recent work", ar: "أحدث أعمالنا" }, work_sub: { en: "A look at what leaves the chair every day.", ar: "نظرة على ما يخرج من الكرسي كل يوم." },
+  work_note: { en: "Placeholder tiles. Replace with the shop's own photos before delivery.", ar: "مربعات تجريبية. استبدلها بصور المحل قبل التسليم." },
+  faq_h: { en: "Questions", ar: "الأسئلة الشائعة" },
+  book_h: { en: "Book a chair", ar: "احجز كرسيك" }, book_sub: { en: "Pick a time and send it on WhatsApp. We confirm by reply.", ar: "اختر الوقت وأرسله عبر واتساب. نؤكد لك بالرد." },
+  l_name: { en: "Your name", ar: "اسمك" }, l_service: { en: "Service", ar: "الخدمة" }, l_date: { en: "Date", ar: "التاريخ" }, l_time: { en: "Time", ar: "الوقت" },
+  send_wa: { en: "Send on WhatsApp", ar: "أرسل عبر واتساب" }, or_call: { en: "Or call us", ar: "أو اتصل بنا" }, copy: { en: "Copy number", ar: "انسخ الرقم" },
+  copied: { en: "Copied", ar: "تم النسخ" }, copyfail: { en: "Select the number to copy", ar: "حدد الرقم لنسخه" },
+  hours_h: { en: "Opening hours", ar: "ساعات العمل" }, visit: { en: "Visit the shop", ar: "زرنا في المحل" }, directions: { en: "Get directions", ar: "الاتجاهات" },
+  insta: { en: "Instagram", ar: "إنستغرام" }, closed: { en: "Closed", ar: "مغلق" },
+  days: { sat: { en: "Saturday", ar: "السبت" }, sun: { en: "Sunday", ar: "الأحد" }, mon: { en: "Monday", ar: "الاثنين" }, tue: { en: "Tuesday", ar: "الثلاثاء" }, wed: { en: "Wednesday", ar: "الأربعاء" }, thu: { en: "Thursday", ar: "الخميس" }, fri: { en: "Friday", ar: "الجمعة" } },
+  steps: [
+    [{ en: "Send a message", ar: "أرسل رسالة" }, { en: "Use the form below or message us on WhatsApp.", ar: "استخدم النموذج أدناه أو راسلنا على واتساب." }],
+    [{ en: "Get a confirmed time", ar: "احصل على موعد مؤكد" }, { en: "We reply with your slot and your barber.", ar: "نرد عليك بالموعد واسم الحلاق." }],
+    [{ en: "Walk in and sit down", ar: "تفضل واجلس" }, { en: "Your chair is ready. No waiting.", ar: "كرسيك جاهز بدون انتظار." }]
+  ]
+};
+
+var lang = "en";
+try { var saved = localStorage.getItem("lang"); if (saved === "ar" || saved === "en") lang = saved; } catch (e) {}
+var DAYKEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+function L(o) { return o[lang]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+function render() {
+  var h = document.documentElement;
+  h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = L(SHOP.name);
+  document.getElementById("lang").textContent = lang === "ar" ? "EN" : "عربي";
+  document.getElementById("mono").textContent = L(SHOP.monogram);
+  each("[data-i]", function (el) { var k = el.getAttribute("data-i"); if (UI[k]) el.textContent = L(UI[k]); });
+  each("[data-s]", function (el) { el.textContent = L(SHOP[el.getAttribute("data-s")]); });
+  document.getElementById("phone").textContent = SHOP.phone;
+  var ig = document.getElementById("insta"); ig.textContent = "@" + SHOP.instagram; ig.href = "https://www.instagram.com/" + SHOP.instagram + "/";
+  var cur = L(SHOP.currency);
+
+  document.getElementById("stats").innerHTML = SHOP.stats.map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(L(s[1])) + '</span></div>'; }).join("");
+  document.getElementById("menu").innerHTML = SHOP.services.map(function (s) {
+    return '<div class="item"><h3>' + esc(L(s[0])) + '</h3><span class="price"><bdi>' + esc(cur) + s[1] + '</bdi></span><p>' + esc(L(s[2])) + '</p></div>';
+  }).join("");
+  document.getElementById("plans").innerHTML = SHOP.plans.map(function (p) {
+    return '<div class="plan' + (p.pop ? ' pop' : '') + '">' + (p.pop ? '<span class="tag">' + esc(L(UI.popular)) + '</span>' : '') +
+      '<h3>' + esc(L(p.name)) + '</h3><div class="amt"><bdi>' + esc(cur) + p.price + '</bdi> <small>/ ' + esc(L(p.per)) + '</small></div><ul>' +
+      p.items.map(function (i) { return '<li>' + esc(L(i)) + '</li>'; }).join("") + '</ul><a class="btn' + (p.pop ? '' : ' ghost') + '" href="#book" style="' + (p.pop ? '' : 'color:var(--fg);border-color:var(--line)') + '">' + esc(L(UI.book)) + '</a></div>';
+  }).join("");
+  document.getElementById("steps").innerHTML = UI.steps.map(function (s) { return '<div class="step"><h3>' + esc(L(s[0])) + '</h3><p>' + esc(L(s[1])) + '</p></div>'; }).join("");
+  document.getElementById("teamgrid").innerHTML = SHOP.team.map(function (b) {
+    return '<div class="barber"><div class="avatar" aria-hidden="true">' + esc(lang === "ar" ? L(b[1]).charAt(0) : b[0]) + '</div><h3>' + esc(L(b[1])) + '</h3><p>' + esc(L(b[2])) + '</p></div>';
+  }).join("");
+  document.getElementById("cuts").innerHTML = SHOP.gallery.map(function (g) { return '<div class="cut">' + esc(L(g)) + '</div>'; }).join("");
+  var openIdx = -1;
+  each("#faqlist details", function (d, i) { if (d.open) openIdx = i; });
+  document.getElementById("faqlist").innerHTML = SHOP.faq.map(function (q, i) {
+    return '<details' + (i === openIdx || (openIdx < 0 && i === 0) ? ' open' : '') + '><summary>' + esc(L(q[0])) + '</summary><p>' + esc(L(q[1])) + '</p></details>';
+  }).join("");
+
+  var today = DAYKEYS[new Date().getDay()];
+  document.getElementById("hours").innerHTML = SHOP.hours.map(function (r) {
+    return '<tr' + (r[0] === today ? ' class="today"' : '') + '><td>' + esc(L(UI.days[r[0]])) + '</td><td>' + esc(r[1] || L(UI.closed)) + '</td></tr>';
+  }).join("");
+
+  var sel = document.getElementById("f-service"), keep = sel.selectedIndex;
+  sel.innerHTML = SHOP.services.map(function (s, i) { return '<option value="' + i + '">' + esc(L(s[0])) + ' · ' + esc(cur) + s[1] + '</option>'; }).join("");
+  sel.selectedIndex = keep > 0 ? keep : 0;
+  document.getElementById("dir").href = "https://www.google.com/maps/search/?api=1&query=" + SHOP.lat + "," + SHOP.lng;
+  document.getElementById("coords").textContent = SHOP.lat.toFixed(4) + "° N, " + SHOP.lng.toFixed(4) + "° E · " + SHOP.plus;
+  var mb = document.getElementById("mapbox");
+  if (SHOP.liveMap && !mb.querySelector("iframe")) {
+    var fr = document.createElement("iframe");
+    fr.src = "https://www.google.com/maps?q=" + SHOP.lat + "," + SHOP.lng + "&z=16&output=embed";
+    fr.title = "Map"; fr.loading = "lazy"; fr.referrerPolicy = "no-referrer-when-downgrade";
+    mb.appendChild(fr);
+  }
+  updateWa();
+}
+
+function updateWa() {
+  var name = document.getElementById("f-name").value.trim();
+  var svc = SHOP.services[document.getElementById("f-service").selectedIndex || 0];
+  var d = document.getElementById("f-date").value, t = document.getElementById("f-time").value;
+  var msg = lang === "ar"
+    ? "مرحباً، أرغب بحجز " + svc[0].ar + (d ? " بتاريخ " + d : "") + (t ? " الساعة " + t : "") + (name ? ". الاسم: " + name : "")
+    : "Hi, I'd like to book a " + svc[0].en + (d ? " on " + d : "") + (t ? " at " + t : "") + (name ? ". Name: " + name : "");
+  document.getElementById("wa").href = "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg);
+}
+
+(function init() {
+  var dt = document.getElementById("f-date");
+  var n = new Date(); var iso = n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2);
+  dt.min = iso; dt.value = iso;
+  ["f-name", "f-service", "f-date", "f-time"].forEach(function (id) {
+    var el = document.getElementById(id); el.addEventListener("input", updateWa); el.addEventListener("change", updateWa);
+  });
+  document.getElementById("bookform").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.getElementById("lang").addEventListener("click", function () {
+    lang = lang === "en" ? "ar" : "en";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    render();
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var out = document.getElementById("copied");
+    function fail() { out.textContent = L(UI.copyfail); }
+    try { navigator.clipboard.writeText(SHOP.phone).then(function () { out.textContent = L(UI.copied); }, fail); } catch (e) { fail(); }
+  });
+  render();
+})();
+</script>
